@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>Flowday | Task List</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#main" aria-label="Flowday home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7 12.5 10.2 16 17.5 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">flowday</span>
+      </a>
+      <p class="topbar-note"><span class="status-dot" aria-hidden="true"></span> Your personal workspace</p>
+    </header>
+
+    <main id="main" class="dashboard">
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">A LITTLE MORE FOCUS</p>
+          <h1 id="welcome-title">Make space for what matters.</h1>
+          <p class="welcome-copy">Bring your priorities together and make today feel lighter.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="art-orbit orbit-one"></span>
+          <span class="art-orbit orbit-two"></span>
+          <span class="art-sparkle">✦</span>
+          <span class="art-sparkle sparkle-two">✧</span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card stat-total">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <p>Total tasks</p>
+          <strong id="total-count">0</strong>
+          <span class="stat-caption">Across your list</span>
+        </article>
+        <article class="stat-card stat-completed">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p>Completed</p>
+          <strong id="completed-count">0</strong>
+          <span class="stat-caption">A little progress adds up</span>
+        </article>
+        <article class="stat-card stat-pending">
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 8v4l2.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <p>Still to do</p>
+          <strong id="pending-count">0</strong>
+          <span class="stat-caption">One step at a time</span>
+        </article>
+      </section>
+
+      <section class="task-panel" aria-labelledby="tasks-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR DAY, ORGANIZED</p>
+            <h2 id="tasks-heading">Your tasks</h2>
+          </div>
+          <span class="panel-decoration" aria-hidden="true">✦</span>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <label for="task-input">Add a task</label>
+          <div class="task-entry-row">
+            <input id="task-input" name="task" type="text" placeholder="What would you like to get done?" required>
+            <button type="submit" class="add-task-button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Add task</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="task-toolbar">
+          <nav class="filter-tabs" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="done" aria-pressed="false">Completed</button>
+          </nav>
+          <span class="list-hint">Your next small win is waiting</span>
+        </div>
+
+        <ul id="list" class="task-list" aria-label="Tasks"></ul>
+        <p id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">✧</span>
+          <strong id="empty-title">Nothing here just yet</strong>
+          <span id="empty-copy">Add a task above and get your momentum going.</span>
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p><span id="remaining-count">0</span> tasks left to complete</p>
+      <p>Small steps. Meaningful progress.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
